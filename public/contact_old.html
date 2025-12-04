@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Kontaktai</title>
+</head>
+<body>
+  <h1>Kontaktų sąrašas</h1>
+  <ul id="contacts-list"></ul>
+
+  <script>
+    fetch('http://localhost:8000/api/contacts')
+      .then(response => response.json())
+      .then(contacts => {
+        const list = document.getElementById('contacts-list');
+        contacts.forEach(contact => {
+          const li = document.createElement('li');
+          li.textContent = contact.name + " (" + contact.email + ")";
+          list.appendChild(li);
+        });
+      })
+      .catch(error => {
+        console.error('Klaida gaunant kontaktus:', error);
+      });
+  </script>
+</body>
+</html>

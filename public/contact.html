@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacts</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+
+<body>
+  <div id="app">
+    <h1>Contact list</h1>
+    
+    <ul>
+        <li v-for="contact in contacts" :key="contact.id">
+            {{ contact.name }} ({{ contact.email}})
+        </li>
+    </ul>
+
+    <p v-if="error" style="color:red;">Error receiving contact: {{ error }}</p>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp ({
+        data() {
+            return {
+                contacts: [],
+                error: null
+            };
+        },
+        mounted() {
+            this.loadContacts();
+        },
+        methods: {
+            async loadContacts() {
+                try {
+                    const response = await fetch('http://localhost:8000/api/contacts');
+                    if (!response.ok) throw new Error('Server error');
+                    this.contacts = await response.json();
+                } catch (err) {
+                    this.error = err.message;
+                }
+            }
+        }
+    }).mount('#app');
+  </script>
+</body>
+</html>
